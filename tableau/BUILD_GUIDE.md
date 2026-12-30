@@ -15,7 +15,7 @@ The workbook was opened in Tableau 2026.3.3 on a Mac on 30 December 2026. Its da
 [Tableau says](https://help.tableau.com/current/pro/desktop/en-us/publish_workbooks_tableaupublic.htm) anything saved to Tableau Public can be seen and downloaded by anyone, so publish only when you are ready.
 
 1. Open the workbook and look at both pages.
-2. Choose **Server > Tableau Public > Save to Tableau Public** and sign in.
+2. Choose **File > Save to Tableau Public** and sign in.
 3. Add the link to the README.
 
 # Build it by hand
