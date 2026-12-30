@@ -1,4 +1,4 @@
-CERT,NAME,ASSET,EQ,hidden_loss,equity_pct,adjusted_equity,adjusted_equity_pct,status,deposit_change_pct
+CERT,NAME,ASSET,EQ,hidden_loss_usd_thousands,equity_pct,adjusted_equity,adjusted_equity_pct,status,deposit_change_pct
 33497,CHARLES SCHWAB PREMIER BK SS,31498000,317000,1039000,1.0064,-722000,-2.3704,main,-19.4797
 27332,REPUBLIC BANK,5972192,131095,263822,2.1951,-132727,-2.3251,main,-2.6879
 57450,CHARLES SCHWAB BANK SSB,348731000,7664000,12793000,2.1977,-5129000,-1.5268,main,-10.4613

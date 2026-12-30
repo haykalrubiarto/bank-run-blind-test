@@ -1,17 +1,14 @@
 -- Match each scored bank to its 31 March 2023 report and give it one status.
 -- Statuses follow the order fixed in docs/analysis_plan.md: the first match wins.
 
-CREATE TABLE march AS
-SELECT unnest(bank.data)
-FROM (SELECT unnest(data) AS bank FROM read_json('data/raw/fdic_20230331.json'));
+-- One row per record in a raw FDIC download.
+CREATE MACRO fdic_rows(file) AS TABLE
+SELECT unnest(record.data)
+FROM (SELECT unnest(data) AS record FROM read_json(file));
 
-CREATE TABLE failures AS
-SELECT unnest(bank.data)
-FROM (SELECT unnest(data) AS bank FROM read_json('data/raw/failures_2023q1.json'));
-
-CREATE TABLE events AS
-SELECT unnest(event.data)
-FROM (SELECT unnest(data) AS event FROM read_json('data/raw/events_2023q1.json'));
+CREATE TABLE march AS FROM fdic_rows('data/raw/fdic_20230331.json');
+CREATE TABLE failures AS FROM fdic_rows('data/raw/failures_2023q1.json');
+CREATE TABLE events AS FROM fdic_rows('data/raw/events_2023q1.json');
 
 -- Every bank named in a merger, acquisition or branch sale, in any role.
 CREATE TABLE deals AS

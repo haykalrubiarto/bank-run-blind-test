@@ -13,7 +13,8 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 from data_check import OUT
-from evaluate import SEED, capture, deposit_loss, load, positions, rankings, top_tenth
+from evaluate import (SEED, capture, hidden_loss_share, load, loss_positions, positions, rankings,
+                      top_tenth, uninsured_share)
 
 REPEATS = 20
 
@@ -27,8 +28,8 @@ MODELS = {
 def features(banks):
     """End-2022 values only."""
     return pd.DataFrame({
-        "U": banks.DEPUNA / banks.DEPDOM,
-        "L": (banks.SCHA - banks.SCHF) / banks.EQ,
+        "U": uninsured_share(banks),
+        "L": hidden_loss_share(banks),
         "log_assets": np.log(banks.ASSET),
         "equity_share": banks.EQ / banks.ASSET,
         "htm_share": banks.SCHA / banks.ASSET,
@@ -38,7 +39,7 @@ def features(banks):
 def main():
     banks = load()
     cert = banks.CERT.to_numpy()
-    loss_place = positions(deposit_loss(banks), None, cert)
+    loss_place = loss_positions(banks)
     target = top_tenth(loss_place)
 
     rows = [{"ranking": name, "learns_from_2023": False,

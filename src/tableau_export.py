@@ -6,22 +6,20 @@ Run: uv run src/tableau_export.py
 import pandas as pd
 
 from data_check import OUT, ROOT
-from evaluate import deposit_loss, load, positions, rankings, top_tenth
+from evaluate import hidden_loss_share, load, positions, riskiest_tenth, uninsured_share, worst_tenth
 from stress_test import stress
 
 
 def main():
     main_set = load()
-    cert = main_set.CERT.to_numpy()
-    flagged = top_tenth(positions(*rankings(main_set)["score"], cert))
-    worst = top_tenth(positions(deposit_loss(main_set), None, cert))
-    groups = pd.Series("Other", index=cert)
+    flagged, worst = riskiest_tenth(main_set), worst_tenth(main_set)
+    groups = pd.Series("Other", index=main_set.CERT.to_numpy())
     groups[flagged & ~worst] = "Flagged, but not in worst 10%"
     groups[worst & ~flagged] = "Worst 10%, missed"
     groups[worst & flagged] = "Worst 10%, caught"
 
     banks = stress(pd.read_csv(OUT / "outcomes.csv"))
-    uninsured = banks.DEPUNA / banks.DEPDOM
+    uninsured = uninsured_share(banks)
     tidy = pd.DataFrame({
         "Bank": banks.NAME + " (" + banks.CITY + ", " + banks.STALP + ", " + banks.CERT.astype(str) + ")",
         "FDIC certificate": banks.CERT,
@@ -30,7 +28,7 @@ def main():
         "Assets ($ billion)": banks.ASSET / 1e6,
         "Domestic deposits, Dec 2022 ($ billion)": banks.DEPDOM / 1e6,
         "Uninsured share of deposits (%)": 100 * uninsured,
-        "Hidden bond loss as share of equity (%)": 100 * banks.hidden_loss / banks.EQ,
+        "Hidden bond loss as share of equity (%)": 100 * hidden_loss_share(banks),
         "Fragility score": banks.score,
         "Fragility position (1 = most fragile)": positions(banks.score, uninsured, banks.CERT.to_numpy()) + 1,
         "Equity (% of assets)": banks.equity_pct,

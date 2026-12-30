@@ -1,7 +1,9 @@
 import numpy as np
 import pandas as pd
 
-from evaluate import capture, deposit_loss, positions, spearman, top_tenth
+from data_check import OUT
+from evaluate import (capture, deposit_loss, hidden_loss_share, positions, spearman, top_tenth,
+                      uninsured_share)
 
 
 def test_ten_percent_rounds_up():
@@ -27,3 +29,8 @@ def test_failed_banks_are_tied_worst_without_an_invented_number():
     loss = deposit_loss(banks)
     assert loss.tolist() == [76.0, np.inf, np.inf, -5.0]
     assert spearman(np.array([2, 3.5, 3.5, 1]), loss.to_numpy()) == 1
+
+
+def test_shared_u_and_l_match_the_frozen_score():
+    banks = pd.read_csv(OUT / "outcomes.csv")  # all 903, because ranks are never recalculated
+    assert ((uninsured_share(banks).rank() + hidden_loss_share(banks).rank()) / 2 == banks.score).all()

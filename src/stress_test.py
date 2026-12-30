@@ -12,24 +12,24 @@ from data_check import OUT
 
 
 def stress(banks):
-    hidden_loss = banks.SCHA - banks.SCHF
+    hidden_loss_usd_thousands = banks.SCHA - banks.SCHF
     return banks.assign(
-        hidden_loss=hidden_loss,
+        hidden_loss_usd_thousands=hidden_loss_usd_thousands,
         equity_pct=100 * banks.EQ / banks.ASSET,
-        adjusted_equity=banks.EQ - hidden_loss,
-        adjusted_equity_pct=100 * (banks.EQ - hidden_loss) / (banks.ASSET - hidden_loss),
+        adjusted_equity=banks.EQ - hidden_loss_usd_thousands,
+        adjusted_equity_pct=100 * (banks.EQ - hidden_loss_usd_thousands) / (banks.ASSET - hidden_loss_usd_thousands),
     )
 
 
 def main():
     banks = stress(pd.read_csv(OUT / "outcomes.csv")).sort_values("adjusted_equity_pct")
-    columns = ["CERT", "NAME", "ASSET", "EQ", "hidden_loss", "equity_pct",
+    columns = ["CERT", "NAME", "ASSET", "EQ", "hidden_loss_usd_thousands", "equity_pct",
                "adjusted_equity", "adjusted_equity_pct", "status", "deposit_change_pct"]
     banks[columns].to_csv(OUT / "stress_test.csv", index=False, float_format="%.4f")
 
     summary = {
         "banks": len(banks),
-        "total_hidden_loss_usd_bn": round(banks.hidden_loss.sum() / 1e6, 1),
+        "total_hidden_loss_usd_bn": round(banks.hidden_loss_usd_thousands.sum() / 1e6, 1),
         "adjusted_equity_zero_or_below": int((banks.adjusted_equity <= 0).sum()),
         "names_zero_or_below": banks[banks.adjusted_equity <= 0].NAME.tolist(),
         "below_2pct_before": int((banks.equity_pct < 2).sum()),

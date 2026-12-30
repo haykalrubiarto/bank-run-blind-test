@@ -9,7 +9,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 from data_check import OUT
-from evaluate import deposit_loss, load, positions, rankings, top_tenth
+from evaluate import load, riskiest_tenth, worst_tenth
 
 INK, MUTED, GRID = "#191919", "#666666", "#e6e6e6"
 GREY, CAUGHT, MISSED = "#bdbdbd", "#257de0", "#f47230"
@@ -30,9 +30,7 @@ LABELS = {
 
 def main():
     banks = load()
-    cert = banks.CERT.to_numpy()
-    flagged = top_tenth(positions(*rankings(banks)["score"], cert))
-    worst = top_tenth(positions(deposit_loss(banks), None, cert))
+    flagged, worst = riskiest_tenth(banks), worst_tenth(banks)
     failed = (banks.status == "failed").to_numpy()
     cutoff = banks.score[flagged].min()
 
