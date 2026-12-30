@@ -32,4 +32,4 @@ No planned test was changed, dropped or left unreported.
 - **Seen before the freeze:** the names and dates of failed banks, and the list of merger events for the quarter. Both were needed to write the rules. Neither download included deposit figures.
 - **First 2023 deposit download:** after the `score-frozen` tag was created and pushed. `src/fetch_2023.py` refuses to run if the tag is missing or the frozen files have changed.
 - **What the freeze cannot prove:** the 2023 bank failures were public knowledge when the score was designed.
-- **Not tested:** the Tableau steps. The dashboard has not been built.
+- **Tableau:** the workbook was opened and checked in Tableau 2026.3.3, and its data matches the CSV files. The steps for building it by hand have not been followed click by click.

@@ -1,13 +1,26 @@
-# Build the Tableau dashboard
+# The Tableau dashboard
 
-These are instructions. **The dashboard has not been built, and the steps have not been tested in Tableau**, so a menu may look slightly different in your version.
-
-You will make two pages: **Blind test** and **Look up a bank**.
+**The dashboard is built:** open [`bank_run_blind_test.twbx`](bank_run_blind_test.twbx) in the free Tableau Desktop Public Edition ([public.tableau.com](https://public.tableau.com)). It has two pages, **Blind test** and **Look up a bank**, and carries its own copy of the data. It has not been published online.
 
 | File | Contents |
 |---|---|
+| `bank_run_blind_test.twbx` | The finished workbook |
 | `banks.csv` | One row for each of the 903 scored banks |
 | `comparison.csv` | The score against its rivals and the machine learning models |
+
+The workbook was opened in Tableau 2026.3.3 on a Mac on 30 December 2026. Its data matched the two CSV files cell for cell, and the figures under "Check before publishing" matched, except that the 865 dots were not counted one by one. If the CSV files ever change, the workbook must be rebuilt, because its copy of the data does not update.
+
+## Publish it
+
+[Tableau says](https://help.tableau.com/current/pro/desktop/en-us/publish_workbooks_tableaupublic.htm) anything saved to Tableau Public can be seen and downloaded by anyone, so publish only when you are ready.
+
+1. Open the workbook and look at both pages.
+2. Choose **Server > Tableau Public > Save to Tableau Public** and sign in.
+3. Add the link to the README.
+
+# Build it by hand
+
+You do not need these steps to use the dashboard. They are for learning Tableau or starting again. **Nobody has followed them click by click**, so a menu may look slightly different. They give the same charts with two small differences: the finished workbook finds banks with a search box instead of a dropdown, and it marks the riskiest 10% with a line.
 
 ## Before you start
 
@@ -102,9 +115,3 @@ The two files stay separate. Do not join them. Click a file's name at the top of
 - Silicon Valley Bank shows position 1 and a blank deposit change.
 - First Republic shows position 8 and a deposit change of about -40.8%.
 - The frozen score shows 21.8 on the comparison chart, and uninsured share alone shows 27.6.
-
-## Save and publish
-
-- **Save privately first:** save the workbook on your Mac from the **File** menu.
-- **Publish:** choose **Server > Tableau Public > Save to Tableau Public** and sign in. [Tableau says](https://help.tableau.com/current/pro/desktop/en-us/publish_workbooks_tableaupublic.htm) anything saved there can be seen and downloaded by anyone, so publish only when you are ready.
-- Afterwards, add the link to the README.
