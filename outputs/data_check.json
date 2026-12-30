@@ -1,0 +1,56 @@
+{
+  "fdic_index": "risview_20261119164126",
+  "ffiec_as_of": "2026-09-15T04:30:03",
+  "institutions_all_sizes": 4773,
+  "institutions_1bn_plus": 999,
+  "not_fdic_insured_1bn_plus": 10,
+  "insured_1bn_plus": 989,
+  "duplicate_cert": 0,
+  "missing_by_field_insured_1bn_plus": {
+    "ASSET": 0,
+    "DEPDOM": 0,
+    "EQ": 8,
+    "SCHA": 0,
+    "SCHF": 0,
+    "DEPUNA": 0
+  },
+  "zero_by_field_insured_1bn_plus": {
+    "ASSET": 0,
+    "DEPDOM": 0,
+    "EQ": 0,
+    "SCHA": 416,
+    "SCHF": 415,
+    "DEPUNA": 77
+  },
+  "insured_foreign_branches_no_equity": 8,
+  "matched_to_ffiec": 981,
+  "values_differing_from_ffiec": {
+    "ASSET": 0,
+    "DEPDOM": 0,
+    "EQ": 0,
+    "SCHA": 0,
+    "SCHF": 0,
+    "DEPUNA": 0
+  },
+  "uninsured_zero_but_blank_in_ffiec": 74,
+  "uninsured_zero_reported_but_contradicted": [
+    "BENCHMARK COMMUNITY BANK",
+    "ABINGTON BANK"
+  ],
+  "uninsured_zero_genuine": [
+    "AMERIPRISE BANK FSB"
+  ],
+  "uninsured_treated_as_missing": 76,
+  "uninsured_treated_as_missing_below_1_5bn": 71,
+  "zero_or_negative_equity": [
+    "UNION COUNTY SAVINGS BANK",
+    "CITIZENS STATE BANK"
+  ],
+  "uninsured_above_domestic_deposits": [
+    "STATE STREET BANK&TRUST CO"
+  ],
+  "usable_for_score": 903,
+  "usable_no_held_to_maturity": 368,
+  "usable_updated_on_or_after_2023_03_08": 380,
+  "usable_updated_before_2023_03_08": 523
+}
