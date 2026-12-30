@@ -50,6 +50,19 @@ By the rules fixed in advance:
 
 **The last row is a warning.** Using only filings that were not updated later, the score's interval dips just below 10%, so it does not beat random by our rule. The estimate barely moves; the interval is wider because there are fewer banks.
 
+Size alone found the most in that row. The score minus size alone is -13.7 points, with an interval from -27.5 to +2.0, so we cannot tell them apart.
+
+The backup test (Spearman) for the same versions, with 95% intervals:
+
+| Version | Score | U alone | Size alone |
+|---|---|---|---|
+| Main result | 0.15 (0.08 to 0.21) | 0.13 (0.06 to 0.20) | 0.08 (0.01 to 0.14) |
+| Without failed banks | 0.14 (0.08 to 0.21) | 0.12 (0.05 to 0.19) | 0.07 (0.00 to 0.14) |
+| With merger and acquisition banks | 0.14 (0.07 to 0.20) | 0.13 (0.06 to 0.19) | 0.05 (-0.02 to 0.12) |
+| Filings last updated before 8 March 2023 | 0.15 (0.06 to 0.23) | 0.11 (0.01 to 0.20) | 0.10 (0.01 to 0.19) |
+
+Across both tests and all four versions, only one score-minus-rival interval excludes zero: with merger and acquisition banks, the score leads size alone on the backup test by 0.09 (0.01 to 0.17). All the differences are in `differences.csv`.
+
 ## C. Best case with hindsight
 
 These models learn from 2023 outcomes, which the frozen score never sees (`benchmark.csv`).
@@ -67,7 +80,15 @@ Full list: `outputs/hits_and_misses.csv`. This section was explored **after** se
 
 **Hits.** Positions out of 867: Silicon Valley Bank 1st, First Republic 8th (-41%), Northern Trust 13th (-18%), Signature 22nd, CommerceWest Bank 43rd (-23%).
 
-**A design flaw explains almost half the misses.** The lowest flagged score is 717. A bank with no held-to-maturity bonds cannot score above 561, because it ties for a low rank on L. So 358 of the 867 banks could never be flagged, however many uninsured deposits they had. They make up 33 of the 68 misses.
+**A design flaw covers more than half the misses.** The lowest flagged score is 717. A bank with no hidden losses cannot score above 562, because it gets a low rank on L. So these banks could never be flagged, however many uninsured deposits they had:
+
+| Banks with no hidden losses | Banks | Misses |
+|---|---|---|
+| No held-to-maturity bonds | 358 | 33 |
+| Bonds worth at least their book value | 58 | 5 |
+| **Total** | **416 of 867** | **38 of 68** |
+
+Another 92 banks had hidden losses too small to reach 717 even with the highest uninsured share. In all, 508 banks (59%) were out of reach, including 47 of the 68 misses.
 
 | Biggest misses | Change | Position | What the evidence shows |
 |---|---|---|---|
@@ -108,12 +129,13 @@ These papers study runs over days. We study the change over a whole quarter.
 
 1. **Hindsight.** The formula comes from the 2023 story. Ranking SVB first proves little.
 2. **It loses to something simpler.** U alone found more, though the gap could be chance.
-3. **The formula cannot flag 41% of banks.** That is a design mistake, found only after the freeze.
+3. **The formula cannot flag the 48% of banks with no hidden losses.** Counting banks whose losses were too small, 59% were out of reach. That is a design mistake, found only after the freeze.
 4. **The outcome is noisy.** A 5% quarterly fall is often ordinary business, not a run.
 5. **Revised filings.** On unrevised filings, the score does not clearly beat guessing.
 
 ## Changes from the plan
 
 - No planned test was changed or dropped.
-- Added after seeing the results, and labelled exploratory: all of section D (`src/explore.py`).
+- Added after seeing the results, and exploratory: all of section D, and the comparison with Kelly and Rose's six banks in section F (`src/explore.py`).
 - The score was **not** changed after the design flaw was found.
+- Corrections made after publishing are listed in [review.md](review.md).

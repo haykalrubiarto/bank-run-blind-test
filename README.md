@@ -11,7 +11,7 @@
 ## Three findings
 
 1. **The score beat guessing.** It found 21.8% of the worst outflows (95% interval 13.8% to 28.7%); guessing finds about 10%.
-2. **Adding hidden bond losses did not help.** Uninsured deposits alone found 27.6%. The gap could be chance: the interval for the difference runs from -16.1 to +2.3 points.
+2. **It did not beat simpler rankings.** Uninsured deposits alone found 27.6%, but the interval for the difference runs from -16.1 to +2.3 points, so we cannot tell them apart. We cannot tell the score apart from size alone either: ranking banks by assets also caught 19 of the 87.
 3. **Hindsight barely improved it.** Two machine learning models trained on the 2023 outcomes found 24.4% and 25.2%.
 
 **One weak spot:** on the 501 banks whose reports were not updated after the stress began, the score's interval starts at 9.8%, so it does not clearly beat guessing there.
@@ -34,7 +34,7 @@ More: [about the dashboard](tableau/BUILD_GUIDE.md) · [full results](docs/resul
 - The test was designed in 2026 with the outcome known. The freeze stops tuning but cannot remove hindsight.
 - Quarter-end data misses money that moved within the quarter.
 - Deposits fall for many reasons. The 87th worst bank lost only 4.9%.
-- The formula has a design flaw: the 358 banks with no held-to-maturity bonds could never be flagged. This was found after the freeze, so the score was left alone.
+- The formula has a design flaw: 416 of the 867 banks had no hidden losses, so they could never be flagged. That includes the 358 banks with no held-to-maturity bonds. This was found after the freeze, so the score was left alone.
 - The score describes 2022 and says nothing about any bank today.
 
 ## Rerun it

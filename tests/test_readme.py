@@ -12,6 +12,7 @@ def test_readme_numbers_match_outputs():
     facts = json.loads((OUT / "exploratory.json").read_text())
     check = json.loads((OUT / "data_check.json").read_text())
     left_out = pd.read_csv(OUT / "left_out_of_main.csv")
+    main_banks = pd.read_csv(OUT / "outcomes.csv").query("status in ['main', 'failed']")
     capture = pd.read_csv(OUT / "results.csv").query("test == 'capture'").set_index(["sample", "ranking"])
     gap = pd.read_csv(OUT / "differences.csv").query("test == 'capture'").set_index(["sample", "comparison"])
     models = pd.read_csv(OUT / "benchmark.csv").set_index("ranking").capture
@@ -24,6 +25,7 @@ def test_readme_numbers_match_outputs():
         f"found {main.estimate:.1%} of the worst outflows (95% interval {main.low:.1%} to {main.high:.1%})",
         f"alone found {capture.loc[('main result', 'U alone')].estimate:.1%}",
         f"from {100 * versus_u.low:.1f} to {100 * versus_u.high:+.1f} points",
+        f"by assets also caught {capture.loc[('main result', 'size alone')].estimate * facts['ten_percent_is']:.0f} of the {facts['ten_percent_is']}",
         f"found {models['logistic regression']:.1%} and {models['random forest']:.1%}",
         f"on the {early.banks:.0f} banks",
         f"interval starts at {early.low:.1%}",
@@ -32,6 +34,7 @@ def test_readme_numbers_match_outputs():
         f"among {facts['banks']} banks",
         f"The {(left_out.status == 'deal').sum()} banks in mergers",
         f"lost only {-facts['smallest_loss_in_worst_10pct']:.1f}%",
+        f"{(main_banks.SCHA <= main_banks.SCHF).sum()} of the {facts['banks']} banks had no hidden losses",
         f"the {facts['banks_without_htm_bonds']} banks with no held-to-maturity bonds",
     ]
     assert [e for e in expected if e not in text] == []

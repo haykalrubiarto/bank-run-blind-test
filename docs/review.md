@@ -17,15 +17,26 @@ The finished work, compared line by line with [analysis_plan.md](analysis_plan.m
 | Three extra checks | Yes | `outputs/results.csv` |
 | Two machine learning models, no tuning, unseen banks | Yes | `src/benchmark.py` |
 | Stress test | Yes | `src/stress_test.py` |
-| Wording rules for "beats" | Yes | README and [results.md](results.md) |
+| Wording rules for "beats" | Yes, after a correction | README and [results.md](results.md); see corrections below |
 
 ## Deviations and additions
 
-1. **Exploratory analysis was added** after the results were seen: the reasons for misses, L on its own, and falls of 10% or more. It is labelled exploratory and does not change any planned test.
-2. **One helper changed after the freeze.** `load_ffiec` in `src/data_check.py` can now also read available-for-sale bond values, for the exploratory section. The frozen 2022 data and scores rebuild identically.
-3. **The design flaw was not fixed.** Banks with no held-to-maturity bonds cannot be flagged. Fixing this after seeing the outcome would have broken the freeze.
+1. **Exploratory analysis was added** after the results were seen: the reasons for misses, L on its own, falls of 10% or more, and where the score placed the six banks named by Kelly and Rose. It is labelled exploratory and does not change any planned test.
+2. **One helper changed after the freeze.** `load_ffiec` in `src/data_check.py` can now also read available-for-sale bond values, for the exploratory section. It also now turns any non-numeric value into a blank instead of stopping with an error. The frozen 2022 data and scores rebuild identically.
+3. **The design flaw was not fixed.** Banks with no hidden losses cannot be flagged: 416 of the 867, including the 358 with no held-to-maturity bonds. Fixing this after seeing the outcome would have broken the freeze.
 
-No planned test was changed, dropped or left unreported.
+4. **A Tableau dashboard was added.** It was not in the plan and shows the same results.
+
+No planned test was changed or dropped.
+
+## Corrections made after publishing
+
+A second review on 30 December 2026 found no wrong test results, but these write-ups needed correcting:
+
+1. **The frozen plan has a wrong count.** It says 368 banks have L of exactly zero. The right number is 414. 368 is the number with no held-to-maturity bonds. The plan is left as frozen, and no score is affected.
+2. **The design flaw was understated.** The README and results counted only the 358 banks with no held-to-maturity bonds. Another 58 held such bonds but had no hidden losses, and could not be flagged either.
+3. **The README did not mention size alone.** The plan requires it to say when we cannot tell the score apart from a rival.
+4. **The extra checks were only partly written up.** The backup-test results were in `outputs/results.csv` but not in results.md.
 
 ## Worth knowing
 
