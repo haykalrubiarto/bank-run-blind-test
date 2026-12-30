@@ -1,0 +1,18 @@
+{
+  "banks": 903,
+  "total_hidden_loss_usd_bn": 337.2,
+  "adjusted_equity_zero_or_below": 5,
+  "names_zero_or_below": [
+    "CHARLES SCHWAB PREMIER BK SS",
+    "REPUBLIC BANK",
+    "CHARLES SCHWAB BANK SSB",
+    "CHARLES SCHWAB TRUST BANK",
+    "USAA FEDERAL SAVINGS BANK"
+  ],
+  "below_2pct_before": 4,
+  "below_2pct_after": 13,
+  "below_5pct_before": 32,
+  "below_5pct_after": 56,
+  "median_equity_pct_before": 9.28,
+  "median_equity_pct_after": 8.96
+}

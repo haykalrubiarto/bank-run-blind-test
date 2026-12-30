@@ -1,0 +1,25 @@
+sample,ranking,test,estimate,low,high,banks,worst_10pct
+main result,score,capture,0.2184,0.1379,0.2874,867,87
+main result,score,spearman,0.1485,0.0815,0.2147,867,87
+main result,U alone,capture,0.2759,0.1954,0.3678,867,87
+main result,U alone,spearman,0.1263,0.0556,0.1952,867,87
+main result,size alone,capture,0.2184,0.1379,0.3103,867,87
+main result,size alone,spearman,0.0760,0.0082,0.1422,867,87
+without failed banks,score,capture,0.2069,0.1264,0.2759,865,87
+without failed banks,score,spearman,0.1427,0.0762,0.2075,865,87
+without failed banks,U alone,capture,0.2529,0.1839,0.3448,865,87
+without failed banks,U alone,spearman,0.1203,0.0498,0.1887,865,87
+without failed banks,size alone,capture,0.1954,0.1149,0.2874,865,87
+without failed banks,size alone,spearman,0.0698,0.0034,0.1353,865,87
+with merger and acquisition banks,score,capture,0.2222,0.1333,0.2889,893,90
+with merger and acquisition banks,score,spearman,0.1388,0.0740,0.2038,893,90
+with merger and acquisition banks,U alone,capture,0.2667,0.1889,0.3667,893,90
+with merger and acquisition banks,U alone,spearman,0.1251,0.0566,0.1919,893,90
+with merger and acquisition banks,size alone,capture,0.2222,0.1333,0.3111,893,90
+with merger and acquisition banks,size alone,spearman,0.0491,-0.0179,0.1152,893,90
+filings updated before 8 March 2023,score,capture,0.1961,0.0980,0.3137,501,51
+filings updated before 8 March 2023,score,spearman,0.1457,0.0586,0.2334,501,51
+filings updated before 8 March 2023,U alone,capture,0.2353,0.1373,0.3725,501,51
+filings updated before 8 March 2023,U alone,spearman,0.1061,0.0123,0.1970,501,51
+filings updated before 8 March 2023,size alone,capture,0.3333,0.1961,0.4510,501,51
+filings updated before 8 March 2023,size alone,spearman,0.1020,0.0102,0.1918,501,51

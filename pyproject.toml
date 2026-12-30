@@ -5,7 +5,10 @@ description = "Could end-2022 bank reports have shown which US banks would lose 
 requires-python = ">=3.12"
 dependencies = [
     "duckdb>=2.0.1",
+    "matplotlib>=3.11.2",
     "pandas",
+    "scikit-learn>=1.10.0",
+    "scipy>=1.18.1",
 ]
 
 [dependency-groups]

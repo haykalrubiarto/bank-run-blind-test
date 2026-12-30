@@ -35,7 +35,7 @@ def load_fdic():
     return pd.DataFrame(r["data"] for r in reply["data"]), reply["meta"]["index"]["name"]
 
 
-def load_ffiec():
+def load_ffiec(items=FFIEC_ITEMS):
     """One row per bank. A blank in the report stays blank (NaN), unlike in the FDIC API."""
     with zipfile.ZipFile(RAW / "ffiec_20221231.zip") as z:
         def schedule(pattern):
@@ -48,9 +48,9 @@ def load_ffiec():
         as_of = re.search(r"as of (\S+)", z.read("Readme.txt").decode())[1]
 
     out = pd.DataFrame({"last_updated": pd.to_datetime(info["Last Date/Time Submission Updated On"])})
-    for field, (sheet, code) in FFIEC_ITEMS.items():
+    for field, (sheet, code) in items.items():
         # RCFD = whole bank including foreign offices; RCON = domestic. Prefer RCFD.
-        versions = [pd.to_numeric(sheets[sheet][p + code].reindex(out.index))
+        versions = [pd.to_numeric(sheets[sheet][p + code].reindex(out.index), errors="coerce")
                     for p in ("RCFD", "RCON") if p + code in sheets[sheet]]
         out[field] = versions[0] if len(versions) == 1 else versions[0].combine_first(versions[1])
     out.index = out.index.astype(int)

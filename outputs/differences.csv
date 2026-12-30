@@ -1,0 +1,17 @@
+sample,comparison,test,estimate,low,high,banks,worst_10pct
+main result,score minus U alone,capture,-0.0575,-0.1609,0.0230,867,87
+main result,score minus U alone,spearman,0.0222,-0.0224,0.0665,867,87
+main result,score minus size alone,capture,0.0000,-0.1149,0.1034,867,87
+main result,score minus size alone,spearman,0.0725,-0.0122,0.1556,867,87
+without failed banks,score minus U alone,capture,-0.0460,-0.1609,0.0230,865,87
+without failed banks,score minus U alone,spearman,0.0224,-0.0230,0.0686,865,87
+without failed banks,score minus size alone,capture,0.0115,-0.1149,0.1034,865,87
+without failed banks,score minus size alone,spearman,0.0729,-0.0126,0.1571,865,87
+with merger and acquisition banks,score minus U alone,capture,-0.0444,-0.1556,0.0333,893,90
+with merger and acquisition banks,score minus U alone,spearman,0.0137,-0.0310,0.0594,893,90
+with merger and acquisition banks,score minus size alone,capture,0.0000,-0.1222,0.1000,893,90
+with merger and acquisition banks,score minus size alone,spearman,0.0897,0.0083,0.1719,893,90
+filings updated before 8 March 2023,score minus U alone,capture,-0.0392,-0.1765,0.0784,501,51
+filings updated before 8 March 2023,score minus U alone,spearman,0.0396,-0.0228,0.1023,501,51
+filings updated before 8 March 2023,score minus size alone,capture,-0.1373,-0.2745,0.0196,501,51
+filings updated before 8 March 2023,score minus size alone,spearman,0.0437,-0.0689,0.1587,501,51

@@ -1,0 +1,6 @@
+ranking,learns_from_2023,capture,lowest_repeat,highest_repeat,banks
+score,False,0.2184,,,867
+U alone,False,0.2759,,,867
+size alone,False,0.2184,,,867
+logistic regression,True,0.2437,0.2069,0.2759,867
+random forest,True,0.2517,0.1954,0.2989,867

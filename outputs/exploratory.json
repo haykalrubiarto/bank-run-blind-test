@@ -1,0 +1,27 @@
+{
+  "banks": 867,
+  "ten_percent_is": 87,
+  "caught": 19,
+  "missed": 68,
+  "smallest_loss_in_worst_10pct": -4.86,
+  "median_deposit_change_pct": 0.22,
+  "lowest_flagged_score": 717.0,
+  "highest_score_without_htm_bonds": 561.25,
+  "banks_without_htm_bonds": 358,
+  "missed_without_htm_bonds": 33,
+  "L_alone_capture": 0.1724,
+  "fell_10pct_or_failed": 25,
+  "fell_10pct_or_failed_caught_by": {
+    "score": 8,
+    "U alone": 11,
+    "size alone": 9
+  },
+  "six_most_affected_positions": {
+    "Silvergate": 310,
+    "Silicon Valley Bank": 1,
+    "Signature": 22,
+    "First Republic": 8,
+    "PacWest": 102,
+    "Western Alliance": 83
+  }
+}
