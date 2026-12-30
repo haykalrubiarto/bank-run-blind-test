@@ -1,0 +1,7 @@
+Ranking,Share of worst 10% found (%),Low (%),High (%),Type
+Frozen score,21.84,13.79,28.74,Uses 2022 data only
+Uninsured share alone,27.59,19.54,36.78,Uses 2022 data only
+Size alone,21.84,13.79,31.03,Uses 2022 data only
+Random guessing,10.0,,,Uses 2022 data only
+Logistic regression,24.37,,,Best case with hindsight
+Random forest,25.17,,,Best case with hindsight
