@@ -3,7 +3,10 @@ name = "bank-run-blind-test"
 version = "0.1.0"
 description = "Could end-2022 bank reports have shown which US banks would lose the most deposits in early 2023?"
 requires-python = ">=3.12"
-dependencies = ["pandas"]
+dependencies = [
+    "duckdb>=2.0.1",
+    "pandas",
+]
 
 [dependency-groups]
 dev = ["pytest"]

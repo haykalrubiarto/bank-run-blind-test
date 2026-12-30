@@ -78,6 +78,8 @@ The same six fields also match for all 981 large insured banks that appear in bo
 2. **Many ties.** 368 of the 903 banks hold no held-to-maturity securities, so their hidden loss L is exactly zero. For them, the score depends on uninsured deposits alone.
 3. **One ratio above 100%.** State Street reports more uninsured deposits than domestic deposits. The FFIEC values match, so this is not a download error.
 
+4. **One tiny mismatch.** First Federal Bank (FL) reports $0 of held-to-maturity securities at book value but $17,000 at fair value. FFIEC shows the same. It stays in as reported, because the effect on its L is negligible.
+
 ## Proposed smallest change
 
 Keep the data, score and bank list as planned. Add one check to the analysis plan before the freeze: repeat the main test using only the 523 banks whose filings were last updated before 8 March 2023. If the two results disagree, say so.
@@ -87,6 +89,7 @@ Keep the data, score and bank list as planned. Add one check to the analysis pla
 ```bash
 uv run src/fetch_2022.py
 uv run src/data_check.py
+uv run src/clean.py
 uv run pytest
 ```
 

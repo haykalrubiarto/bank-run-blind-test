@@ -1,0 +1,7 @@
+rule,removed,remaining
+1. Under $1 billion in assets,3774,999
+2. Not FDIC-insured,10,989
+3. No equity reported (US branch of a foreign bank),8,981
+4. Uninsured deposits missing,76,905
+5. Zero or negative equity,2,903
+6. Another score field missing,0,903
