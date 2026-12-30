@@ -1,6 +1,6 @@
 # The Tableau dashboard
 
-**The dashboard is built:** open [`bank_run_blind_test.twbx`](bank_run_blind_test.twbx) in the free Tableau Desktop Public Edition ([public.tableau.com](https://public.tableau.com)). It has two pages, **Blind test** and **Look up a bank**, and carries its own copy of the data. It has not been published online.
+**[See the dashboard online](https://public.tableau.com/app/profile/haykal.rubiarto/viz/bank_run_blind_test/Blindtest)**, or open [`bank_run_blind_test.twbx`](bank_run_blind_test.twbx) in the free Tableau Desktop Public Edition ([public.tableau.com](https://public.tableau.com)). It has two pages, **Blind test** and **Look up a bank**. The button at the top right switches between them.
 
 | File | Contents |
 |---|---|
@@ -8,19 +8,18 @@
 | `banks.csv` | One row for each of the 903 scored banks |
 | `comparison.csv` | The score against its rivals and the machine learning models |
 
-The workbook was opened in Tableau 2026.3.3 on a Mac on 30 December 2026. Its data matched the two CSV files cell for cell, and the figures under "Check before publishing" matched, except that the 865 dots were not counted one by one. If the CSV files ever change, the workbook must be rebuilt, because its copy of the data does not update.
+The workbook was opened in Tableau 2026.3.3 on a Mac on 30 December 2026. Its data matched the two CSV files cell for cell, and the figures under "Check the result" matched, except that the 865 dots were not counted one by one. If the CSV files ever change, the workbook must be rebuilt, because its copy of the data does not update.
 
-## Publish it
+## Update the online version
 
-[Tableau says](https://help.tableau.com/current/pro/desktop/en-us/publish_workbooks_tableaupublic.htm) anything saved to Tableau Public can be seen and downloaded by anyone, so publish only when you are ready.
+Anything saved to Tableau Public [can be seen and downloaded by anyone](https://help.tableau.com/current/pro/desktop/en-us/publish_workbooks_tableaupublic.htm).
 
-1. Open the workbook and look at both pages.
-2. Choose **File > Save to Tableau Public** and sign in.
-3. Add the link to the README.
+1. Open the workbook, make the change, and look at both pages.
+2. Choose **File > Save to Tableau Public**. Keep the same name so the link does not change.
 
 # Build it by hand
 
-You do not need these steps to use the dashboard. They are for learning Tableau or starting again. **Nobody has followed them click by click**, so a menu may look slightly different. They give the same charts with two small differences: the finished workbook finds banks with a search box instead of a dropdown, and it marks the riskiest 10% with a line.
+You do not need these steps to use the dashboard. They are for learning Tableau or starting again. **Nobody has followed them click by click**, so a menu may look slightly different. They give the same charts with small differences: the finished workbook finds banks with a search box instead of a dropdown, marks the riskiest 10% with a line, and has buttons between the pages.
 
 ## Before you start
 
@@ -109,7 +108,7 @@ The two files stay separate. Do not join them. Click a file's name at the top of
 4. Set the title to `Look up a bank: how it looked at the end of 2022`.
 5. Add a **Text** object: `Position is out of 903 scored banks. This describes 2022 and says nothing about any bank today. A blank deposit change means no March 2023 report.`
 
-## Check before publishing
+## Check the result
 
 - The scatter has 865 dots, plus the note about 2 nulls. (Click the chart and read the mark count at the bottom left.)
 - Silicon Valley Bank shows position 1 and a blank deposit change.

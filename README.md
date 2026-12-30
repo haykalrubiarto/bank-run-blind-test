@@ -4,6 +4,8 @@
 
 **Partly.** A simple score, frozen before looking at any 2023 deposit data, caught 19 of the 87 worst run-like outflows. That is about twice what guessing would catch, but the share of uninsured deposits did at least as well on its own.
 
+**[Explore the interactive dashboard](https://public.tableau.com/app/profile/haykal.rubiarto/viz/bank_run_blind_test/Blindtest)**, where you can look up any of the 903 scored banks.
+
 ![Fragility score against deposit change for 867 US banks](outputs/signature_chart.png)
 
 ## Three findings
@@ -25,7 +27,7 @@ Bank supervisors, treasury teams and credit analysts, as a first filter for whic
 3. Freeze the score and [the rules](docs/analysis_plan.md) at the git tag `score-frozen`.
 4. Only then open the 31 March 2023 reports. "Run-like outflows" are the worst 10% of deposit changes among 867 banks, counting the two that failed as worst. The 36 banks in mergers or branch sales that quarter are left out of the main result.
 
-More: [Tableau dashboard](tableau/BUILD_GUIDE.md) · [full results](docs/results.md) · [data check](docs/data_check.md) · [review against the plan](docs/review.md)
+More: [about the dashboard](tableau/BUILD_GUIDE.md) · [full results](docs/results.md) · [data check](docs/data_check.md) · [review against the plan](docs/review.md)
 
 ## Limits
 
