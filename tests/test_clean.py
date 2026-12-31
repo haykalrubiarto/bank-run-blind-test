@@ -37,6 +37,7 @@ def test_saved_files_agree_with_the_stage_1_count():
     """Stage 1 counted usable banks in pandas; the SQL must reach the same answer."""
     counts = json.loads((OUT / "data_check.json").read_text())
     banks = pd.read_csv(CLEAN / "banks_2022.csv")
+    assert set(counts["values_differing_from_ffiec"].values()) == {0}
     assert len(banks) == counts["usable_for_score"]
     assert banks.updated_before_stress.sum() == counts["usable_updated_before_2023_03_08"]
     assert banks.CERT.is_unique and banks.notna().all().all()
