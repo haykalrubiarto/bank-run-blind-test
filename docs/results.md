@@ -21,7 +21,7 @@ Share of the worst 10% found in each ranking's riskiest 10%, with bootstrap 95% 
 
 | Ranking | Found | Share | 95% interval | Spearman | 95% interval |
 |---|---|---|---|---|---|
-| **Frozen score** | 19 of 87 | 21.8% | 13.8% to 28.7% | 0.15 | 0.08 to 0.22 |
+| **Frozen score** | 19 of 87 | 21.8% | 13.8% to 28.7% | 0.15 | 0.08 to 0.21 |
 | U alone | 24 of 87 | 27.6% | 19.5% to 36.8% | 0.13 | 0.06 to 0.20 |
 | Size alone | 19 of 87 | 21.8% | 13.8% to 31.0% | 0.08 | 0.01 to 0.14 |
 | Random, 10,000 tries | | 10.0% | 4.6% to 16.1% | | |

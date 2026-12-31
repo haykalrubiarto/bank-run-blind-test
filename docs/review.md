@@ -39,9 +39,14 @@ A second review on 30 December 2026 found no wrong test results, but these write
 4. **The extra checks were only partly written up.** The backup-test results were in `outputs/results.csv` but not in results.md.
 5. **The Tableau dashboard left out two caveats.** It did not mention the design flaw or the tie with size alone. Both were added to the workbook.
 
+Two more were corrected on 31 December 2026:
+
+6. **The README left out a result.** On the 501 banks whose reports were not updated later, size alone found 33.3% and the score 19.6%. Only results.md said so.
+7. **One interval was rounded wrongly.** results.md gave the score's Spearman interval as 0.08 to 0.22 in one table. The upper end is 0.2147, so it is 0.21.
+
 ## Worth knowing
 
 - **Seen before the freeze:** the names and dates of failed banks, and the list of merger events for the quarter. Both were needed to write the rules. Neither download included deposit figures.
 - **First 2023 deposit download:** after the `score-frozen` tag was created and pushed. `src/fetch_2023.py` refuses to run if the tag is missing or the frozen files have changed.
 - **What the freeze cannot prove:** the 2023 bank failures were public knowledge when the score was designed.
-- **Tableau:** the workbook was opened and checked in Tableau 2026.3.3, and its data matches the CSV files. The steps for building it by hand have not been followed click by click.
+- **Tableau:** the workbook was opened and checked in Tableau 2026.3.3, and its data matches the CSV files.

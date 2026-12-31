@@ -18,6 +18,8 @@ def test_readme_numbers_match_outputs():
     models = pd.read_csv(OUT / "benchmark.csv").set_index("ranking").capture
     main = capture.loc[("main result", "score")]
     early = capture.loc[("filings updated before 8 March 2023", "score")]
+    early_size = capture.loc[("filings updated before 8 March 2023", "size alone")]
+    early_gap = gap.loc[("filings updated before 8 March 2023", "score minus size alone")]
     versus_u = gap.loc[("main result", "score minus U alone")]
 
     expected = [
@@ -29,6 +31,8 @@ def test_readme_numbers_match_outputs():
         f"found {models['logistic regression']:.1%} and {models['random forest']:.1%}",
         f"on the {early.banks:.0f} banks",
         f"interval starts at {early.low:.1%}",
+        f"size alone found {early_size.estimate:.1%} there, against {early.estimate:.1%} for the score",
+        f"from {100 * early_gap.low:.1f} to {100 * early_gap.high:+.1f} points",
         f"missed {facts['missed']} of the {facts['ten_percent_is']}",
         f"{check['usable_for_score']} banks have the data needed",
         f"among {facts['banks']} banks",
