@@ -1,5 +1,7 @@
 # Bank Run Blind Test
 
+[![Tests](https://github.com/haykalrubiarto/bank-run-blind-test/actions/workflows/tests.yml/badge.svg)](https://github.com/haykalrubiarto/bank-run-blind-test/actions/workflows/tests.yml)
+
 **Could end-2022 bank reports have shown which US banks would lose the most deposits in early 2023?** A bank supervisor or credit analyst could use such a signal to decide which banks to read about first.
 
 ## Result
