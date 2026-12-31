@@ -14,7 +14,7 @@
 2. **It did not beat simpler rankings.** Uninsured deposits alone found 27.6%, but the interval for the difference runs from -16.1 to +2.3 points, so we cannot tell them apart. We cannot tell the score apart from size alone either: ranking banks by assets also caught 19 of the 87.
 3. **Hindsight barely improved it.** Two machine learning models trained on the 2023 outcomes found 24.4% and 25.2%.
 
-**One weak spot:** on the 501 banks whose reports were not updated after the stress began, the score's interval starts at 9.8%, so it does not clearly beat guessing there.
+**One weak spot:** on the 501 banks whose reports were not updated after the stress began, the score's interval starts at 9.8%, so it does not clearly beat guessing there. Ranking by size alone found 33.3% there, against 19.6% for the score. That gap could be chance too: its interval runs from -27.5 to +2.0 points.
 
 ## Who could use it
 
@@ -39,10 +39,12 @@ More: [about the dashboard](tableau/BUILD_GUIDE.md) · [full results](docs/resul
 
 ## Rerun it
 
-Needs [uv](https://docs.astral.sh/uv/). This downloads any missing raw data, rebuilds every result and runs the tests:
+Needs [uv](https://docs.astral.sh/uv/) and a full clone, because the freeze check reads the `score-frozen` tag. The raw FDIC and FFIEC files are in `data/raw/`, so nothing is downloaded from either site. This rebuilds every result and runs the tests:
 
 ```bash
+git clone https://github.com/haykalrubiarto/bank-run-blind-test.git
+cd bank-run-blind-test
 uv run src/run_all.py
 ```
 
-Banks can still amend old filings. If a fresh download no longer matches the frozen 2022 data, the script stops and says so.
+Banks can still amend old filings, so a fresh download may not match the saved one. If the rebuilt 2022 data ever differs from the frozen version, the script stops and says so.

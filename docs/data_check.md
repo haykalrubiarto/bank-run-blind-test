@@ -87,10 +87,9 @@ Keep the data, score and bank list as planned. Add one check to the analysis pla
 ## Rerun
 
 ```bash
-uv run src/fetch_2022.py
 uv run src/data_check.py
 uv run src/clean.py
 uv run pytest
 ```
 
-A later download may differ slightly, because banks can still amend old filings.
+This uses the raw files saved in `data/raw/`. `src/fetch_2022.py` downloaded them; running it again replaces them with the latest version, which may differ because banks can still amend old filings.
