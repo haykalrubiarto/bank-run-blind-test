@@ -37,6 +37,7 @@ A second review on 30 December 2026 found no wrong test results, but these write
 2. **The design flaw was understated.** The README and results counted only the 358 banks with no held-to-maturity bonds. Another 58 held such bonds but had no hidden losses, and could not be flagged either.
 3. **The README did not mention size alone.** The plan requires it to say when we cannot tell the score apart from a rival.
 4. **The extra checks were only partly written up.** The backup-test results were in `outputs/results.csv` but not in results.md.
+5. **The Tableau dashboard left out two caveats.** It did not mention the design flaw or the tie with size alone. Both were added to the workbook.
 
 ## Worth knowing
 

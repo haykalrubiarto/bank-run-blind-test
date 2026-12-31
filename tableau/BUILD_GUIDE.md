@@ -72,7 +72,7 @@ The two files stay separate. Do not join them. Click a file's name at the top of
 3. Drag in **Score and outcome** first, then **Failed banks** below it, then **Comparison** at the bottom.
 4. Tick **Show dashboard title** and type: `The 2022 score caught 19 of the 87 worst run-like outflows`.
 5. Drag a **Text** object to the bottom and paste:
-   `Test designed in 2026 with the outcome known. Deposits fall for many reasons. Machine learning models saw the 2023 outcomes; the score did not. Source: FDIC.`
+   `We cannot tell the score apart from uninsured share alone or size alone. It could never flag a bank with no hidden bond losses: 416 of the 867. Test designed in 2026 with the outcome known. Deposits fall for many reasons. Machine learning models saw the 2023 outcomes; the score did not. Source: FDIC.`
 
 ## Page 2: Look up a bank
 
@@ -106,7 +106,7 @@ The two files stay separate. Do not join them. Click a file's name at the top of
 2. Drag in **Bank details**, then **Where it sits** below it.
 3. Click **Where it sits**, open its small arrow menu, and choose **Highlighters > Bank**. Typing a name there highlights that bank's dot.
 4. Set the title to `Look up a bank: how it looked at the end of 2022`.
-5. Add a **Text** object: `Position is out of 903 scored banks. This describes 2022 and says nothing about any bank today. A blank deposit change means no March 2023 report.`
+5. Add a **Text** object: `Position is out of 903 scored banks. A bank with no hidden bond losses could never reach the riskiest 10%, however many uninsured deposits it had. This describes 2022 and says nothing about any bank today. A blank deposit change means no March 2023 report.`
 
 ## Check the result
 
