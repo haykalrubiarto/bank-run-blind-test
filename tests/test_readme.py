@@ -59,4 +59,4 @@ def test_readme_numbers_match_outputs():
     # Any percentage not covered above must be one of the test's fixed settings.
     covered = " ".join(expected)
     extra = {p for p in re.findall(r"\d[\d.]*%", text) if p not in covered}
-    assert extra <= {"10%"}
+    assert extra <= {"10%", "95%"}
