@@ -17,7 +17,8 @@ def run_sql(con, name):
 
 def main():
     con = duckdb.connect()
-    con.execute(f"SET file_search_path = '{ROOT}'")
+    root = str(ROOT).replace("'", "''")  # the path may contain an apostrophe
+    con.execute(f"SET file_search_path = '{root}'")
     updates = load_ffiec()[0].rename_axis("RSSDID").reset_index()[["RSSDID", "last_updated"]]
     con.execute("CREATE TABLE ffiec AS SELECT * FROM updates")
     run_sql(con, "01_load.sql")

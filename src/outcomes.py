@@ -11,7 +11,8 @@ from data_check import OUT, ROOT
 
 def main():
     con = duckdb.connect()
-    con.execute(f"SET file_search_path = '{ROOT}'")
+    root = str(ROOT).replace("'", "''")  # the path may contain an apostrophe
+    con.execute(f"SET file_search_path = '{root}'")
     run_sql(con, "03_outcomes.sql")
     con.table("outcomes").write_csv(str(OUT / "outcomes.csv"))
     con.sql("""SELECT CERT, NAME, STALP, status, deal, DEPDOM_MAR23 IS NOT NULL AS has_march_report
