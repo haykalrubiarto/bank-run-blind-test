@@ -1,4 +1,4 @@
-"""Stage 5: tidy files for the Tableau dashboard described in tableau/BUILD_GUIDE.md.
+"""Stage 5: tidy files for the Tableau dashboard described in tableau/README.md.
 
 Writes tableau/banks.csv (one row per scored bank) and tableau/comparison.csv.
 Run: uv run src/tableau_export.py
