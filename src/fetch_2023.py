@@ -25,10 +25,15 @@ DOWNLOADS = {
 
 
 def check_frozen():
-    """git diff exits with an error if the tag is missing or a frozen file differs from it."""
+    """Stop if the score-frozen tag is missing or a frozen file differs from it."""
+    tag = subprocess.run(["git", "rev-parse", "--verify", "--quiet", "score-frozen"],
+                         cwd=ROOT, capture_output=True)
+    if tag.returncode != 0:
+        raise SystemExit("Stopped: the score-frozen tag is missing. Use a full git clone, "
+                         "not a ZIP download or a shallow clone")
     result = subprocess.run(["git", "diff", "--quiet", "score-frozen", "--", *FROZEN], cwd=ROOT)
     if result.returncode != 0:
-        raise SystemExit("Stopped: the score is not frozen, or a frozen file has changed")
+        raise SystemExit("Stopped: a frozen file differs from the score-frozen tag")
 
 
 def main():
